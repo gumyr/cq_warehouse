@@ -144,7 +144,7 @@ class Thread(Solid):
         for finish in end_finishes:
             if finish not in ["raw", "square", "fade", "chamfer"]:
                 raise ValueError(
-                    'end_finishes invalid, must be tuple() of "raw, square, taper, or chamfer"'
+                    'end_finishes invalid, must be tuple() of "raw, square, fade, or chamfer"'
                 )
         self.external = apex_radius > root_radius
         self.apex_radius = apex_radius
@@ -493,7 +493,7 @@ class IsoThread(Solid):
         for finish in end_finishes:
             if finish not in ["raw", "square", "fade", "chamfer"]:
                 raise ValueError(
-                    'end_finishes invalid, must be tuple() of "raw, square, taper, or chamfer"'
+                    'end_finishes invalid, must be tuple() of "raw, square, fade, or chamfer"'
                 )
         self.end_finishes = end_finishes
         self.simple = simple
@@ -553,7 +553,7 @@ class TrapezoidalThread(ABC, Solid):
 
     Raises:
         ValueError: hand must be one of "right" or "left"
-        ValueError: end_finishes invalid, must be tuple() of "raw, square, taper, or chamfer"
+        ValueError: end_finishes invalid, must be tuple() of "raw, square, fade, or chamfer"
 
     Attributes:
         thread_angle (int): thread angle in degrees
@@ -611,7 +611,7 @@ class TrapezoidalThread(ABC, Solid):
         for finish in end_finishes:
             if not finish in ["raw", "square", "fade", "chamfer"]:
                 raise ValueError(
-                    'end_finishes invalid, must be tuple() of "raw, square, taper, or chamfer"'
+                    'end_finishes invalid, must be tuple() of "raw, square, fade, or chamfer"'
                 )
         self.end_finishes = end_finishes
         cq_object = Thread(
@@ -660,7 +660,7 @@ class AcmeThread(TrapezoidalThread):
 
     Raises:
         ValueError: hand must be one of "right" or "left"
-        ValueError: end_finishes invalid, must be tuple() of "raw, square, taper, or chamfer"
+        ValueError: end_finishes invalid, must be tuple() of "raw, square, fade, or chamfer"
 
     Attributes:
         thread_angle (int): thread angle in degrees
@@ -733,7 +733,7 @@ class MetricTrapezoidalThread(TrapezoidalThread):
 
     Raises:
         ValueError: hand must be one of "right" or "left"
-        ValueError: end_finishes invalid, must be tuple() of "raw, square, taper, or chamfer"
+        ValueError: end_finishes invalid, must be tuple() of "raw, square, fade, or chamfer"
 
     Attributes:
         thread_angle (int): thread angle in degrees
